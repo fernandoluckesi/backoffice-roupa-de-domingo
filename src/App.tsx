@@ -8,6 +8,14 @@ import { OrderDetailPage } from "./pages/OrderDetailPage";
 import { ProductionPage } from "./pages/ProductionPage";
 import { LabelsPage } from "./pages/labels/LabelsPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
+import { AnalyticsLayout } from "./pages/analytics/AnalyticsLayout";
+import { OverviewPage } from "./pages/analytics/OverviewPage";
+import { RealtimePage } from "./pages/analytics/RealtimePage";
+import { AcquisitionPage } from "./pages/analytics/AcquisitionPage";
+import { EngagementPage } from "./pages/analytics/EngagementPage";
+import { PathsPage } from "./pages/analytics/PathsPage";
+import { MonetizationPage } from "./pages/analytics/MonetizationPage";
+import { UsersPage } from "./pages/analytics/UsersPage";
 
 export default function App() {
   return (
@@ -21,6 +29,16 @@ export default function App() {
           <Route path="/orders" element={<OrdersPage />} />
           <Route path="/orders/:number" element={<OrderDetailPage />} />
           <Route path="/production" element={<ProductionPage />} />
+          {/* Análise de acessos no formato do Google Analytics (dados coletados pela própria loja) */}
+          <Route path="/analytics" element={<AnalyticsLayout />}>
+            <Route index element={<OverviewPage />} />
+            <Route path="realtime" element={<RealtimePage />} />
+            <Route path="acquisition" element={<AcquisitionPage />} />
+            <Route path="engagement" element={<EngagementPage />} />
+            <Route path="paths" element={<PathsPage />} />
+            <Route path="monetization" element={<MonetizationPage />} />
+            <Route path="users" element={<UsersPage />} />
+          </Route>
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Route>

@@ -6,6 +6,7 @@ const NAV = [
   { to: "/", label: "Painel", end: true },
   { to: "/orders", label: "Pedidos", end: false },
   { to: "/production", label: "Produção", end: false },
+  { to: "/analytics", label: "Análise", end: false },
 ];
 
 export function Layout() {

@@ -6,6 +6,7 @@ Painel interno de pedidos da loja Roupa de Domingo. É por aqui que a dona da lo
 - **Pedidos** (`/orders`): lista por etapa, com busca, período e paginação. Os filtros ficam na URL. Selecione vários pedidos e use "Imprimir etiquetas".
 - **Detalhe do pedido** (`/orders/:number`): cliente (CPF mascarado), endereço pronto para copiar, itens com texto personalizado, valores, pagamento, nota fiscal, histórico e o painel de expedição (mudança de etapa, código de rastreio, dados do pacote e notas internas).
 - **Produção** (`/production`): lista de produção agrupada por produto, pronta para imprimir, com o botão "Iniciar produção de todos".
+- **Análise** (`/analytics`): relatórios no formato do Google Analytics com os dados coletados pela própria loja: Resumo, Tempo real, Aquisição (QR Code, redes sociais, campanhas, gerador de link), Engajamento (páginas, tempo, buscas), Caminhos, Monetização (funil e produtos) e Local e tecnologia. Ver `docs-roupa-de-domingo/ANALISE-DE-ACESSOS.md`.
 - **Etiquetas** (`/labels?orders=RD-1,RD-2`): etiqueta de endereço 10×15 cm (térmica) ou A4 com 4 por folha, Declaração de Conteúdo e romaneio.
 
 Stack: Vite 5 + React 18 + TypeScript (strict) + react-router-dom 6 + axios. Estilos em CSS puro com a paleta da marca. Mesmas versões da loja (`frontend-roupa-de-domingo`).
