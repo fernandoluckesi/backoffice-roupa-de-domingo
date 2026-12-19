@@ -42,6 +42,22 @@ export const ordersService = {
     const { data } = await api.post<OrderDetail>(`/admin/orders/${enc(number)}/cancel`);
     return data;
   },
+  async purchaseMelhorEnvioLabel(number: string): Promise<OrderDetail> {
+    const { data } = await api.post<OrderDetail>(`/admin/orders/${enc(number)}/melhor-envio/label`);
+    return data;
+  },
+  async printMelhorEnvioLabel(number: string): Promise<{ url: string }> {
+    const { data } = await api.post<{ url: string }>(`/admin/orders/${enc(number)}/melhor-envio/print`);
+    return data;
+  },
+  async cancelMelhorEnvioLabel(number: string): Promise<OrderDetail> {
+    const { data } = await api.post<OrderDetail>(`/admin/orders/${enc(number)}/melhor-envio/cancel`);
+    return data;
+  },
+  async syncTracking(): Promise<{ checked: number; shipped: number; delivered: number }> {
+    const { data } = await api.post<{ checked: number; shipped: number; delivered: number }>("/admin/shipping/tracking-sync");
+    return data;
+  },
   async labels(numbers: string[]): Promise<LabelsResponse> {
     const { data } = await api.post<LabelsResponse>("/admin/orders/labels", { numbers });
     return data;

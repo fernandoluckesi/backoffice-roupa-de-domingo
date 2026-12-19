@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ordersService } from "@/services/orders";
 import { extractError } from "@/services/http";
 import { FieldError, InlineError, invalidProps } from "./StateViews";
+import { MelhorEnvioLabel } from "./MelhorEnvioLabel";
 import { FULFILLMENT_STATUS_LABEL, FULFILLMENT_STEPS, serviceForMethod } from "@/utils/status";
 import {
   correiosTrackingUrl,
@@ -216,7 +217,7 @@ export function FulfillmentPanel({ order, onUpdated }: { order: OrderDetail; onU
       <div className="card__head">
         <h2 className="card__title">Expedição</h2>
         <Link to={labelsUrl([order.number])} className="btn btn--secondary btn--sm">
-          Imprimir etiqueta
+          Etiqueta manual
         </Link>
       </div>
 
@@ -248,6 +249,8 @@ export function FulfillmentPanel({ order, onUpdated }: { order: OrderDetail; onU
       {fulfillment.labelPrintedAt && (
         <p className="muted small">Etiqueta impressa em {formatDateTime(fulfillment.labelPrintedAt)}</p>
       )}
+
+      <MelhorEnvioLabel order={order} onUpdated={onUpdated} />
 
       {canEdit && transitions.length > 0 && (
         <div className="actions-box">

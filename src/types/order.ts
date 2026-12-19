@@ -117,6 +117,13 @@ export interface OrderFulfillment {
   packageHeightCm: number | null;
   internalNotes: string | null;
   labelPrintedAt: string | null;
+  /** Envio no Melhor Envio (etiqueta comprada pelo backend) */
+  melhorEnvioOrderId: string | null;
+  melhorEnvioStatus: string | null;
+  labelCostCents: number | null;
+  labelPurchasedAt: string | null;
+  labelError: string | null;
+  trackingSyncedAt: string | null;
   productionStartedAt: string | null;
   packedAt: string | null;
   shippedAt: string | null;
